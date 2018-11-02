@@ -1,13 +1,14 @@
 java.net.InetAddress 类表示一个IP地址，其实例包含一个IP地址和一个可能存在的相应的主机名。
 
 要点：IP地址类型、IP地址范围、IP地址的表示形式、主机名解析、InetAddress缓存。
->实现了序列化接口
+
+> 实现了序列化接口
 ``` Java
 public class InetAddress implememts java.io.Serializable{}
 ```
->没有公共构造函数，通过静态方法返回一个实例
-```java
- public static InetAddress getByName(String host){}
+> 没有公共构造函数，通过静态方法返回一个实例
+```Java
+public static InetAddress getByName(String host){}
 public static InetAddress getByAddress(byte[] addr){}
 public static InetAddress getByAddress(String host, byte[] addr){}
 public static InetAddress getLoopbackAddress() {}
