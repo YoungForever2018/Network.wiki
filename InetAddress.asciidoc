@@ -8,8 +8,10 @@ public class InetAddress implememts java.io.Serializable{}
 ```
 > 没有公共构造函数，通过静态方法返回一个实例
 ```Java
-public static InetAddress getByName(String host){}
-public static InetAddress getByAddress(byte[] addr){}
+ /** @param host   the specified host, or {@code null}. 
+*/
+public static InetAddress getByName(String host){}                    
+public static InetAddress getByAddress(byte[] addr){}                
 public static InetAddress getByAddress(String host, byte[] addr){}
 public static InetAddress getLoopbackAddress() {}
 public static InetAddress getLocalHost() throws UnknownHostException{} //查询本机地址
