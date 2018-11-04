@@ -16,12 +16,12 @@ public static InetAddress getLocalHost() throws UnknownHostException{} //查询�
 public static InetAddress[] getAllByName(String host){}
 ```
 
-##缓存
-
+## 缓存
 DNS查找可能经过多台服务器，可能需要几秒钟的开销。所以InetAddress类会缓存查找的结果。
-负面结果：可能由于超时导致解析一个主机失败，但再次尝试成功，Java对于成功的DNS查询缓存30秒，不成功的DNS查询只缓存10秒。成功和失败的解析结果缓存时间由系统属性networkaddress.cache.ttl和networkaddress.cache.negative控制。newworkaddress.cache.ttl = -1表示永久缓存，配置在文件JAVA_HOME/jre/lib/security/java.security。这种情况下要解析的域名对应的IP地址发生变成需要重启应用，否则无法解析远程主机导致错误。默认缓存时间与Security Manager策略有关系，不启用则默认时间是30秒，策略配置JAVA_HOME/jre/lib/security/java.policy
-http://nigelzeng.iteye.com/blog/1704052 
+Java对成功和不成功的DNS查询(负面结果)结果进行缓存，时间由系统属性networkaddress.cache.ttl和networkaddress.cache.negative控制。newworkaddress.cache.ttl = -1表示永久缓存，配置在文件JAVA_HOME/jre/lib/security/java.security。这种情况下要解析的域名对应的IP地址发生变成需要重启应用，否则无法解析远程主机导致错误。默认缓存时间与Security Manager策略有关系，不启用则默认时间是30秒，负面结果默认时间是10秒，策略配置JAVA_HOME/jre/lib/security/java.policy。
+> 负面结果：例如超时导致解析一个主机失败，但再次尝试成功。
 
+http://nigelzeng.iteye.com/blog/1704052 
 ```
 ```
 ```
