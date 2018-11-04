@@ -12,7 +12,7 @@ public static InetAddress getByName(String host){}
 public static InetAddress getByAddress(byte[] addr){}
 public static InetAddress getByAddress(String host, byte[] addr){}
 public static InetAddress getLoopbackAddress() {}
-public static InetAddress getLocalHost() throws UnknownHostException{}
+public static InetAddress getLocalHost() throws UnknownHostException{} //查询本机地址
 public static InetAddress[] getAllByName(String host){}
 ```
 
