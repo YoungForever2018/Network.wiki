@@ -23,8 +23,9 @@ DNS查找如经过多台服务器可能需要几秒钟的开销。所以InetAddr
 newworkaddress.cache.ttl = -1 表示永久缓存，该情况下要解析的域名对应的IP地址发生变成需要重启应用，否则无法解析远程主机导致错误。
 
 > 属性配置在文件 JAVA_HOME/jre/lib/security/java.security 
-> Security Manager相关信息参考：https://www.cnblogs.com/yiwangzhibujian/p/6207212.html
 
+ Security Manager相关信息参考：https://www.cnblogs.com/yiwangzhibujian/p/6207212.html
+[Github](https://github.com)
 
 
 
