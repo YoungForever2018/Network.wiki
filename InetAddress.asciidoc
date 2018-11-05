@@ -8,7 +8,7 @@ public class InetAddress implememts java.io.Serializable{}
 ```
 > 没有公共构造函数，通过静态方法返回一个实例
 ```Java
-public static InetAddress getByName(String host){}                    
+public static InetAddress getByName(String host){}                  
 public static InetAddress getByAddress(byte[] addr){}                
 public static InetAddress getByAddress(String host, byte[] addr){}
 public static InetAddress getLoopbackAddress() {}
@@ -17,7 +17,7 @@ public static InetAddress[] getAllByName(String host){}
 ```
 
 ## 缓存
-DNS查找如经过多台服务器可能需要几秒钟的开销。所以InetAddress类会缓存查找的结果。
+通过建立与本地DNS服务器的连接查找主机，如经过多台服务器可能需要几秒钟的开销。所以InetAddress类会缓存查找的结果。
 缓存时间由系统属性networkaddress.cache.ttl和networkaddress.cache.negative控制。根据ttl属性注释可知默认缓存时间与Security Manager有关系, 设置了SM则永久缓存，未设置则缓存30秒。
 
 newworkaddress.cache.ttl = -1 表示永久缓存，该情况下要解析的域名对应的IP地址发生变成需要重启应用，否则无法解析远程主机导致错误。
@@ -105,6 +105,7 @@ public class InetAddressCache {
 }
 
 ```
+
 ```
 ```
 ```
