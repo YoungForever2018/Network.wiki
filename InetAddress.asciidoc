@@ -24,9 +24,11 @@ newworkaddress.cache.ttl = -1 表示永久缓存，该情况下要解析的域�
 
 > 属性配置在文件 JAVA_HOME/jre/lib/security/java.security 
 
- Security Manager相关信息参考：(https://www.cnblogs.com/yiwangzhibujian/p/6207212.html)
+[Security Manager相关信息参考](https://www.cnblogs.com/yiwangzhibujian/p/6207212.html)
 
-[Github](https://github.com)
+[Github](https://www.cnblogs.com/yiwangzhibujian/p/6207212.html)
+
+https://www.cnblogs.com/yiwangzhibujian/p/6207212.html
 
 
 
