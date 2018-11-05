@@ -28,7 +28,81 @@ newworkaddress.cache.ttl = -1 表示永久缓存，该情况下要解析的域�
 
 
 http://nigelzeng.iteye.com/blog/1704052 
-```
+
+> 输出InetAddress缓存
+```Java
+package inetAddress;
+
+import java.lang.reflect.Field;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.util.Map;
+
+/**
+ * 输出InetAddress缓存内容和有效时间
+ */
+public class InetAddressCache {
+	private static long start = System.currentTimeMillis();
+	
+	public static void main(String[] args) {
+		
+		try {
+			InetAddress.getByName("www.baidu.com"); //解析成功存入addressCache变量
+			InetAddress.getByName("www.baidu1.com");//解析失败存入negativeCache变量
+		} catch (UnknownHostException e) {
+		}
+		//打印addressCache内容
+		printDNSCache("addressCache");
+		
+		System.out.println();
+		//打印negativeCache内容
+		printDNSCache("negativeCache");
+	}
+
+	/**
+	 * 使用反射机制输出缓存内容 
+	 */
+	private static void printDNSCache(String cacheName) {
+		Class<InetAddress> cls = InetAddress.class;
+		Field addressCache;
+		Field cache;
+		Field expiration;
+		Field address ;
+		try {
+		    addressCache = cls.getDeclaredField(cacheName);
+			addressCache.setAccessible(true);
+			Object addressCacheObj =addressCache.get(null);
+			Class<?> addressCacheClass = addressCacheObj.getClass(); //Cache
+		    cache = addressCacheClass.getDeclaredField("cache");
+		    cache.setAccessible(true);
+			
+		    @SuppressWarnings("unchecked")
+			Map<String, Object> map = (Map<String, Object>) cache.get(addressCacheObj);//LinkedHashMap
+			
+			for (Map.Entry<String, Object> entry : map.entrySet()) {
+				Object obj1 = entry.getValue();
+				Class<?> cacheEntry = obj1.getClass();		//CacheEntry
+			    expiration = cacheEntry.getDeclaredField("expiration");
+				expiration.setAccessible(true);
+				address = cacheEntry.getDeclaredField("addresses");
+				address.setAccessible(true);
+				
+				long expirs = (long) expiration.get(obj1);
+				
+				InetAddress[] addresses = (InetAddress[]) address.get(obj1);
+				for (InetAddress addr : addresses) {
+					System.out.println(addr+" cache time is " + (expirs - start)/1000);
+				}
+			}
+		} catch (NoSuchFieldException | SecurityException e) {
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		}
+	}
+}
 ```
 ```
 ```
