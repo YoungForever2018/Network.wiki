@@ -1,0 +1,51 @@
+NetworkInterface表示一个本地IP地址，可以是物理接口或虚拟接口，该类可以枚举所有本地地址创建InetAddress对象。InetAddress可用于创建Socket、服务器Socket等 。
+
+
+```Java
+package inetAddress;
+import java.net.InetAddress;
+import java.net.InterfaceAddress;
+import java.net.NetworkInterface;
+import java.util.Enumeration;
+import java.util.List;
+
+public class NetworkInterfaceDemo {
+	public static void main(String[] args) throws Exception {
+		test();
+	}
+	
+	public static void test() throws Exception {
+		//三种方式获得网络接口对象
+		NetworkInterface ifs = NetworkInterface.getByInetAddress(InetAddress.getByName("127.0.0.1")); 
+//		NetworkInterface ifs = NetworkInterface.getByName("lo"); 
+//		NetworkInterface ifs = NetworkInterface.getByIndex(1);
+		
+		//获取该网络接口的地址
+		List<InterfaceAddress> list = ifs.getInterfaceAddresses();
+		for (InterfaceAddress interfaceAddress : list) {
+			System.out.println(interfaceAddress.getAddress());
+		}
+		
+		//绑定到该网络接口的虚拟接口
+		Enumeration<NetworkInterface> subIfs = ifs.getSubInterfaces();
+		while (subIfs.hasMoreElements()) {
+			NetworkInterface networkInterface = (NetworkInterface) subIfs.nextElement();
+			System.out.println(networkInterface.toString());
+		}
+
+		//all the interfaces on this machine
+		Enumeration<NetworkInterface> netifs = NetworkInterface.getNetworkInterfaces();
+		while (netifs.hasMoreElements()) {
+			NetworkInterface networkInterface = (NetworkInterface) netifs.nextElement();
+			System.out.println(networkInterface.toString());
+			
+			//ip address of this networkInterface
+			Enumeration<InetAddress> addrs = networkInterface.getInetAddresses();
+			while(addrs.hasMoreElements()){
+				InetAddress address = addrs.nextElement();
+				System.out.println(address);
+			}
+		}
+	}
+}
+```
