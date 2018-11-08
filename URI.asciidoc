@@ -3,6 +3,8 @@ Uniform Resource Identifier 是表示一个资源的字符串
 **语法** 模式：模式特定部分
 
 ** 模式包括：** data、file、ftp、http、mailto、magnet、telnet、urn 。data是链接中直接包含的Base64编码数据。
+*模式*
+*模式*
 
 **模式特定部分：** 没有特定的语法 ，多采用层次结构形式。例如http://authority/path?query,模式为http，授权机构authority负责将path映射到一个资源。
 
