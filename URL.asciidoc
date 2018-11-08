@@ -1,0 +1,48 @@
+
+### URL由模式(协议)、授权机构、路径、查询字符串、片段标识符(段或ref)组成 。
+例如，在URL http://www.ibiblio.org/javafaq/books/jnp/index.html?isbn=156592206#toc中，模式是http，授权机构是www.ibiblio.org,路径是/javafaq/books/jsn/index.html,查询字符串是isbn=156592206,ref是toc。
+
+授权机构又可划分为用户信息、主机、端口。\\\例如，在URL http://admin@www.blackstar.com:8080/中授权机构是admin@www.blackstar.com:8080，包含用户信息admin、主机www.blackstar.com、端口8080。
+
+```
+package url;
+
+import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URL;
+
+public class URLDemo {
+	public static void main(String[] args) {
+		urlSplit();
+	}
+	
+	public static void urlSplit(){
+		try {
+			URL url = new URL("http://elvis:1234@www.ibiblio.org:8080/javafaq/books/jnp/index.html?isbn=156592206#toc");
+			String protocol = url.getProtocol();
+			String host = url.getHost();
+			String path = url.getPath();
+			String file = url.getFile();
+			String query = url.getQuery();
+			String ref = url.getRef();
+			String authority= url.getAuthority();
+			String userInfo = url.getUserInfo();
+			int port = url.getPort();         //不包含端口则默认为-1
+			int defaultPort = url.getDefaultPort();
+			
+			System.out.println(protocol);     //http
+			System.out.println(host);         //www.ibiblio.org
+			System.out.println(path);	  // /javafaq/books/jnp/index.html
+			System.out.println(file);	  // /javafaq/books/jnp/index.html?isbn=156592206
+			System.out.println(query);	  //isbn=156592206
+			System.out.println(ref);	  //toc
+			System.out.println(authority);    //www.ibiblio.org
+			System.out.println(userInfo);     //null
+			System.out.println(port);         //-1
+			System.out.println(defaultPort);  //80
+		} catch (MalformedURLException e) {
+			e.printStackTrace();
+		}
+	}
+}
+```
