@@ -1,6 +1,6 @@
 Uniform Resource Identifier 是表示一个资源的字符串
 
-**语法** 模式：模式特定部分
+*语法* 模式：模式特定部分
 
 * 模式包括： data、file、ftp、http、mailto、magnet、telnet、urn 。data是链接中直接包含的Base64编码数据。
 
