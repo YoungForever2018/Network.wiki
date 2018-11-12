@@ -2,7 +2,7 @@
 ### URL由模式(协议)、授权机构、路径、查询字符串、片段标识符(段或ref)组成 。
 例如，在URL http://www.ibiblio.org/javafaq/books/jnp/index.html?isbn=156592206#toc中，模式是http，授权机构是www.ibiblio.org,路径是/javafaq/books/jsn/index.html,查询字符串是isbn=156592206,ref是toc。
 
-授权机构又可划分为用户信息、主机、端口。\\\例如，在URL http://admin@www.blackstar.com:8080/中授权机构是admin@www.blackstar.com:8080，包含用户信息admin、主机www.blackstar.com、端口8080。
+授权机构又可划分为用户信息、主机、端口。例如，在URL http://admin@www.blackstar.com:8080/中授权机构是admin@www.blackstar.com:8080，包含用户信息admin、主机www.blackstar.com、端口8080。
 
 ```
 package url;
@@ -45,4 +45,15 @@ public class URLDemo {
 		}
 	}
 }
+```
+
+##从URL获取数据##
+最常用的是openStream(),可以从这个流读取数据。
+onopenConnection()为指定的URL打开一个socket，表示一个网络资源的连接。可与服务器直接通信。也可以提交表单数据。
+```
+public URLConnection openConnection() throws java.io.IOException{}
+public URLConnection openConnection(Proxy proxy){}
+public final InputStream openStream() throws java.io.IOException{}
+public final Object getContent() throws java.io.IOException {}
+public final Object getContent(Class[] classes){}
 ```
