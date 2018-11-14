@@ -1,0 +1,11 @@
+系统可以通过代理服务器访问web, 出于安全原因、过滤出站请求、性能。基于URL类的Java程序可以使用大多数常见的代理服务器和协议。选择使用URL类优于在原始socket上处理HTTP或其他客户端。
+
+Proxy类可以为不同的远程主机选择不同的代理服务器。
+> 三种代理
+```Java
+Proxy.Type.HTTP
+Proxy.Type.SOCKS
+Proxy.Type.DIRECT
+```
+
+代理的其他重要信息包括地址和端口，用SocketAddress对象表示。
