@@ -17,8 +17,19 @@ Proxy proxy = new Proxy(Proxy.Type.HTTP, address);
 ```
 
 ## ProxySelector
-每个运行中的虚拟机都有一个ProxySelector对象，用来确定不同连接的代理服务器。
-默认的ProxySelector只检查系统熟属性和URL协议，来决定如何连接到不同的主机。
-也可以安装自己的ProxySelector子类代替默认的选择器，根据协议、主机、路径、日期时间和其他标准来选择不同的代理。
+每个运行中的虚拟机都有一个ProxySelector对象，用来确定不同连接的代理服务器。默认的ProxySelector只检查系统熟属性和URL协议，来决定如何连接到不同的主机。也可以安装自己的ProxySelector子类代替默认的选择器，根据协议、主机、路径、日期时间和其他标准来选择不同的代理。
 
-> 
+> select()抽象方法
+```Java
+/**
+  * <UL>
+  * <LI>http URI for http connections</LI>
+  * <LI>https URI for https connections
+  * <LI>{@code socket://host:port}<br>
+  *     for tcp client sockets connections</LI>
+  * </UL>
+ */
+public abstract List<Proxy> select(URI uri); 
+```
+
+
