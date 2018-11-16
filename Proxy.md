@@ -22,14 +22,21 @@ Proxy proxy = new Proxy(Proxy.Type.HTTP, address);
 > select()抽象方法
 ```Java
 /**
+  * The format of the URI is defined as follow:
   * <UL>
-  * <LI>http URI for http connections</LI>
+  * <LI>http URI for http connections: http://www.example.com/  or  ftp://ftp.example.com/pub/files</LI>
   * <LI>https URI for https connections
   * <LI>{@code socket://host:port}<br>
-  *     for tcp client sockets connections</LI>
+  *     for tcp client sockets connections ： soceket://www.example.com:80 </LI>
   * </UL>
  */
-public abstract List<Proxy> select(URI uri); 
+public abstract List<Proxy> select(URI uri){}; 
+
+//回调方法，表明连接不能建立
+public abstract void connectFailed(URI uri, SocketAddress sa, IOException ioe){}
 ```
+
+## Authenticator 
+为使用HTTP认证自我保护的网站提供用户名和口令
 
 
