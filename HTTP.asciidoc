@@ -1,0 +1,2 @@
+HTTP1.1及以后版本，可以通过一个TCP连接连续发送多个请求和响应。
+> 在HTTP请求首部用Connection:Keep-Alive 重用一个socket 
